@@ -320,3 +320,136 @@ html {
     background: rgba(37, 211, 102, 0.12);
     border: 1.5px solid rgba(37, 211, 102, 0.4);
   }
+/* ──────────────────────────────────────────────────────────────
+   Campaign Brief Builder  (/blog/campaign-brief)
+   The brief document is print-only; the wizard is screen-only.
+   ────────────────────────────────────────────────────────────── */
+
+.cb-doc {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm;
+
+    @bottom-left {
+      content: counter(page) " / " counter(pages);
+      font-size: 9pt;
+      direction: ltr;
+      color: #555;
+    }
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  /* Hide the rest of the page (site chrome, cursor, wizard) while printing */
+  body:has(.campaign-brief-page) > *:not(.campaign-brief-page) {
+    display: none !important;
+  }
+
+  .campaign-brief-page > nav,
+  .campaign-brief-page > footer,
+  .campaign-brief-page .cb-screen {
+    display: none !important;
+  }
+
+  .campaign-brief-page > main {
+    padding-top: 0 !important;
+  }
+
+  .cb-doc {
+    display: block !important;
+    direction: rtl;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.75;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cb-doc-band {
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    background: #000;
+    color: #fff;
+    padding: 6mm;
+    margin-bottom: 7mm;
+  }
+
+  .cb-doc-band img {
+    width: 14mm;
+    height: 14mm;
+    object-fit: contain;
+  }
+
+  .cb-doc-kicker {
+    font-size: 9pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ff4800;
+  }
+
+  .cb-doc-brand {
+    font-size: 16pt;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  .cb-doc h2 {
+    margin: 7mm 0 1mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 2px solid #ff4800;
+    font-size: 14pt;
+    font-weight: 800;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cb-doc-num {
+    color: #ff4800;
+    margin-inline-end: 2mm;
+  }
+
+  .cb-doc-sub {
+    margin-bottom: 4mm;
+    font-size: 9pt;
+    color: #555;
+  }
+
+  .cb-doc-qa {
+    margin-bottom: 3.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cb-doc-label {
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  .cb-doc-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .cb-doc-value a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .cb-doc-contact {
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 2px solid #000;
+    font-size: 10pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
