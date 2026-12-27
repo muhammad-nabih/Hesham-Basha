@@ -325,6 +325,17 @@ html {
    The brief document is print-only; the wizard is screen-only.
    ────────────────────────────────────────────────────────────── */
 
+/* Arabic in the tool is IBM Plex Sans Arabic (loaded by the page itself via
+   next/font). Latin stays on the site's display face, exactly as before. */
+.campaign-brief-page {
+  font-family:
+    var(--font-bricolage),
+    var(--font-campaign-arabic),
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+
 .cb-doc {
   display: none;
 }
@@ -368,6 +379,12 @@ html {
     color: #000;
     font-size: 11pt;
     line-height: 1.75;
+    font-family:
+      var(--font-bricolage),
+      var(--font-campaign-arabic),
+      ui-sans-serif,
+      system-ui,
+      sans-serif;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
