@@ -33,7 +33,7 @@ export default async function BlogPage() {
                   Campaign Brief Builder
                 </h2>
                 <p
-                  className="arabic-plex text-sm lg:text-base text-muted-foreground leading-relaxed max-w-2xl"
+                  className="arabic-plex text-sm lg:text-base text-muted-foreground leading-relaxed max-w-3xl"
                   dir="rtl"
                   lang="ar"
                 >
