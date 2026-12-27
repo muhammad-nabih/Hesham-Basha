@@ -1,22 +1,17 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans_Arabic } from 'next/font/google'
 
 import { Navigation } from '@/components/common/Navigation'
 import { Footer } from '@/components/common/Footer'
 import { BriefWizard } from '@/components/campaign-brief/BriefWizard'
 import type { BriefContact } from '@/components/campaign-brief/BriefDocument'
+import { ibmPlexArabic } from '@/lib/fonts'
 
 /*
- * The brief builder's own Arabic face. Scoped to this route: the variable lands
- * on the page wrapper (and the print document) in `app/globals.css`, so the rest
- * of the site keeps loading only Bricolage + Noto Naskh Arabic from `app/layout.tsx`.
+ * The brief builder's own Arabic face (`lib/fonts.ts`). Scoped to this route: the
+ * variable lands on the page wrapper (and the print document) in `app/globals.css`,
+ * so the rest of the site keeps loading only Bricolage + Noto Naskh Arabic from
+ * `app/layout.tsx`.
  */
-const ibmPlexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-campaign-arabic',
-  display: 'swap',
-})
 
 /* The studio contacts printed at the end of the brief (same as the site footer). */
 const CONTACT: BriefContact = {

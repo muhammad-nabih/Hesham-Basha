@@ -5,6 +5,7 @@ import { Navigation } from '@/components/common/Navigation'
 import { Footer } from '@/components/common/Footer'
 import { getAllBlogPosts } from '@/lib/sanity-queries'
 import { urlFor } from '@/lib/sanity'
+import { ibmPlexArabic } from '@/lib/fonts'
 import { BlogPageContent } from './Blogpagecontent '
 
 
@@ -22,7 +23,7 @@ export default async function BlogPage() {
           <div className="max-w-[1400px] mx-auto px-6 lg:px-16 xl:px-20 py-16 lg:py-24">
             <Link
               href="/blog/campaign-brief"
-              className="group grid gap-6 md:grid-cols-[1fr_auto] md:items-end border border-border bg-white p-8 lg:p-10 transition-interactive hover:border-primary"
+              className={`group grid gap-6 md:grid-cols-[1fr_auto] md:items-end border border-border bg-white p-8 lg:p-10 transition-interactive hover:border-primary ${ibmPlexArabic.variable}`}
             >
               <div>
                 <p className="text-[10px] uppercase tracking-[0.28em] text-primary font-semibold mb-3">
@@ -32,7 +33,7 @@ export default async function BlogPage() {
                   Campaign Brief Builder
                 </h2>
                 <p
-                  className="text-sm lg:text-base text-muted-foreground leading-relaxed max-w-2xl"
+                  className="arabic-plex text-sm lg:text-base text-muted-foreground leading-relaxed max-w-2xl"
                   dir="rtl"
                   lang="ar"
                 >

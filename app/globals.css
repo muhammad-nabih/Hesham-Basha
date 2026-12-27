@@ -336,6 +336,19 @@ html {
     sans-serif;
 }
 
+/* The /blog card that links to the tool: its Arabic description uses the same
+   IBM Plex Sans Arabic face (--font-campaign-arabic comes from lib/fonts.ts and
+   lands on the card), Latin stays on the site's display face. Nothing else on
+   the page changes. */
+.arabic-plex {
+  font-family:
+    var(--font-bricolage),
+    var(--font-campaign-arabic),
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+
 .cb-doc {
   display: none;
 }
